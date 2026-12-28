@@ -1,7 +1,5 @@
 ![Mouse Scroll Zoom: scroll the wheel, the timeline zooms](assets/banner.png)
 
-[![Watch the video: scroll to zoom, click anywhere, drag In and Out, hold the wheel and drag](assets/video.png)](assets/video.mp4)
-
 # Mouse Scroll Zoom
 
 **Scroll the wheel and the timeline zooms, right where you point.** An unofficial, open-source mod for Adobe Premiere Pro 2027 on Windows.
