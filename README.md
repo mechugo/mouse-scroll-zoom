@@ -1,5 +1,9 @@
 ![Mouse Scroll Zoom: wheel zoom, hand panning and a smooth timeline](assets/banner.png)
 
+[![Before and after: the timeline jumps without the mod and glides with it](assets/before-after.webp)](assets/before-after.mp4)
+
+*Click for the full-quality video. It is an animated illustration, not a screen recording. FPS is how often the timeline changed on screen, measured on one PC with a 240 Hz monitor; yours will differ.*
+
 # Mouse Scroll Zoom
 
 **An unofficial, open-source mod for Adobe Premiere Pro 2027 on Windows.** Zoom the timeline with the mouse wheel, drag it with the middle button, mark In and Out on the ruler, and see it all move at your monitor's refresh rate.
