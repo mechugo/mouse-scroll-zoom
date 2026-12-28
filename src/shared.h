@@ -1,0 +1,7 @@
+#pragma once
+#include <windows.h>
+#include "smooth.h"
+// mode: 0 = only measure, 1 = coalesce redraw requests during wheel messages, 3 = remove hooks
+struct Shared { volatile LONG magic, mode, hooked, tid; volatile LONG64 wheel, wheelTicks, invCalls, invReal, invTicks, updCalls, updTicks, flushes, collapsed; volatile LONG logN, logOn, trims, heals; struct Ev{LONG type,step;LONG64 h;RECT r;LONG n,us;} ev[6000]; SmoothLog sm; volatile LONG testAlt; volatile LONG64 dragN,dragTicks,dragInv,dragUpd; volatile LONG tr,trN; struct Tr{LONG64 a,b;LONG msg;LONG hwnd;} trc[8000]; volatile LONG wheelZoom; volatile LONG emu,emuMods,emuX,emuY,curN; volatile LONG64 cur; volatile LONG nav,navN[16]; volatile LONG hz,testHz,barN[4]; volatile LONG vN[6]; };
+// ev.type 1=real invalidate 2=update region rect (n = rect count) 3=UpdateWindow (us)
+#define SHNAME L"Local\\MouseScrollZoom1_%lu"
