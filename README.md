@@ -1,15 +1,15 @@
-![Mouse Scroll Zoom: zoom, move and mark In and Out in 3 steps instead of 6](assets/banner.png)
+![Mouse Scroll Zoom: scroll the wheel, the timeline zooms](assets/banner.png)
 
 <p align="center">
-  <img src="assets/before.gif" width="49%" alt="Before: six steps to zoom, move and mark In and Out">
-  <img src="assets/after.gif" width="49%" alt="After: the same in three steps">
+  <img src="assets/before.gif" width="49%" alt="Before: scrolling the wheel moves the timeline sideways, it does not zoom">
+  <img src="assets/after.gif" width="49%" alt="After: scrolling the wheel zooms the timeline at the pointer">
 </p>
-
-*The same result on both sides. These are animated illustrations, not screen recordings, shown together with Smooth Timeline. [Watch the full video](assets/video.mp4).*
 
 # Mouse Scroll Zoom
 
-**An unofficial, open-source mod that adds mouse gestures to the timeline of Adobe Premiere Pro 2027 on Windows.** Zoom with the wheel, drag the timeline with the middle button, click anywhere to move the playhead, and mark In and Out on the ruler.
+**Scroll the wheel and the timeline zooms, right where you point.** An unofficial, open-source mod for Adobe Premiere Pro 2027 on Windows.
+
+By default, Premiere Pro needs Alt held down to zoom with the wheel. This mod does it with the mouse alone. It also adds a few more gestures: drag the timeline with the middle button, click anywhere to move the playhead, and mark In and Out on the ruler.
 
 > [!WARNING]
 > **Experimental. Work on a copy of your project.**
