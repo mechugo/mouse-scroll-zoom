@@ -11,34 +11,30 @@ By default, Premiere Pro needs Alt held down to zoom with the wheel. This mod do
 ### Scroll to zoom, right where you point
 
 <p align="center">
-  <img src="assets/zoom-before.gif" width="49%" alt="Before: scrolling the wheel does not zoom">
-  <img src="assets/zoom-after.gif" width="49%" alt="After: scrolling the wheel zooms at the pointer, and back out to the whole timeline">
+  <img src="assets/zoom.gif" width="100%" alt="Before: scrolling the wheel does not zoom. After: it zooms at the pointer, and back out to the whole timeline">
 </p>
 
 ### Click anywhere, the playhead follows
 
 <p align="center">
-  <img src="assets/click-before.gif" width="49%" alt="Before: clicking a clip leaves the playhead where it was">
-  <img src="assets/click-after.gif" width="49%" alt="After: clicking a clip also brings the playhead there">
+  <img src="assets/click.gif" width="100%" alt="Before: clicking a clip leaves the playhead where it was. After: the playhead follows">
 </p>
 
 ### Drag on the ruler to mark In and Out
 
 <p align="center">
-  <img src="assets/inout-before.gif" width="49%" alt="Before: dragging on the ruler marks nothing">
-  <img src="assets/inout-after.gif" width="49%" alt="After: dragging on the upper half of the ruler marks In and Out">
+  <img src="assets/inout.gif" width="100%" alt="Before: dragging on the ruler marks nothing. After: it marks In and Out">
 </p>
 
 ### Hold the middle button to move around
 
 <p align="center">
-  <img src="assets/pan-before.gif" width="49%" alt="Before: dragging with the middle button does nothing">
-  <img src="assets/pan-after.gif" width="49%" alt="After: dragging with the middle button moves the timeline">
+  <img src="assets/pan.gif" width="100%" alt="Before: dragging with the middle button does nothing. After: it moves the timeline">
 </p>
 
 > [!WARNING]
 > **Experimental. Work on a copy of your project.**
-> This mod loads a DLL into Premiere Pro while it runs. Its engine was tested on one PC only, before it was split into two mods. Cutting, undo and long sessions have not been tested systematically.
+> This mod loads a DLL into Premiere Pro while it runs. Version 1.0.0 was tested on one PC only: each mod alone, both together, turning them on and off, and hundreds of random gestures. Cutting, undo, long sessions and other PCs have not been tested yet.
 > It is not made, supported or endorsed by Adobe, and changing how Premiere Pro behaves may go against [Adobe's terms](https://www.adobe.com/legal/terms.html). Using it is your own decision and risk.
 
 ## All gestures
