@@ -1,8 +1,11 @@
 ![Mouse Scroll Zoom: wheel zoom, hand panning and a smooth timeline](assets/banner.png)
 
-[![Before and after: the timeline jumps without the mod and glides with it](assets/before-after.webp)](assets/before-after.mp4)
+<p align="center">
+  <img src="assets/before.gif" width="49%" alt="Before: the timeline jumps at every wheel click. 49 FPS scrolling, 33 FPS zooming">
+  <img src="assets/after.gif" width="49%" alt="After: the timeline glides. 223 FPS scrolling, 192 FPS zooming">
+</p>
 
-*Click for the full-quality video. It is an animated illustration, not a screen recording. FPS is how often the timeline changed on screen, measured on one PC with a 240 Hz monitor; yours will differ.*
+*Same wheel clicks on both sides. These are animated illustrations, not screen recordings. FPS is how often the timeline changed on screen, measured on one PC with a 240 Hz monitor; yours will differ. [Watch the full video](assets/before-after.mp4).*
 
 # Mouse Scroll Zoom
 
