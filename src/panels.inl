@@ -76,7 +76,7 @@ static void ioStop(){if(io.mode==1&&GetCapture()==tl)ReleaseCapture();io.mode=0;
 /* the pointer tells that this part of the ruler marks In and Out */
 static void ioPointer(const MSG*m){
   POINT c={(short)LOWORD(m->lParam),(short)HIWORD(m->lParam)};int k=0,a,b;
-  if(io.mode)k=io.mode;
+  if(io.mode&&on(NAV_RULER))k=io.mode;
   else if(on(NAV_RULER)&&m->hwnd==tl&&tlKnown()&&!gStale&&!pan.on&&!(m->wParam&(MK_LBUTTON|MK_RBUTTON|MK_MBUTTON))&&!mods()&&c.x>=gQ.left&&c.x<gRightEdge()&&c.y>=gTop&&c.y<splitY()&&!onMarker(c)){
     k=1;if(range(a,b)&&((abs(c.x-b)<=6&&b<gRightEdge()-2)||(abs(c.x-a)<=6&&a>gQ.left+2)))k=2;}
   int was=ioHover;ioHover=k;S->vN[5]=k;if(EMU)return;

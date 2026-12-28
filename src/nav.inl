@@ -136,8 +136,9 @@ static void CALLBACK panPoll(HWND,UINT,UINT_PTR id,DWORD){
   panIdle();}
 static void panStepX(const MSG*m,tDisp f,int x,bool last){
   double step=(gRightEdge()-gQ.left)*.05,lag=pan.smooth?smPanLag(x):pan.rx;int n=0;
-  if(last)n=panRest(lag/step,pan.hx,GetTickCount()-pan.tv>150);         // end on the nearest step the host can show
-  else{double ah=pan.smooth&&GetTickCount()-pan.tv<60?min(pan.vx*.035,step*8):0,go=lag*pan.dir+ah;   // keep the host just ahead of the hand, further ahead the faster it moves
+  if(last)n=panRest(lag/step,pan.smooth?pan.hx:0,GetTickCount()-pan.tv>150);         // end on the nearest step the host can show
+  else if(!pan.smooth)n=fabs(lag)>=step*.6?(int)floor(lag/step+.5):0;   // without smooth motion every step shows: only the nearest one, so a trembling hand does not shake the view
+  else{double ah=GetTickCount()-pan.tv<60?min(pan.vx*.035,step*8):0,go=lag*pan.dir+ah;   // keep the host just ahead of the hand, further ahead the faster it moves
     if(lag*pan.dir>1||(ah>step&&go>step))n=(int)ceil(go/step)*pan.dir;
   else if(fabs(lag)>step*1.5+ah)n=(int)(lag/step);}
   if(!n)return;n=max(-12,min(12,n));
@@ -184,13 +185,19 @@ static bool panMsg(const MSG*m,tDisp f,LRESULT*r){
     give(m,f,tl,WM_MOUSEWHEEL,CTL,pan.at,g*k*120);
     if(ok&&strip(v,1))mv=stripMove(u,v,pan.perPx>0?(int)(k*pan.perPx*1.5)+10:min(v.h*2/3,k*200),g,seen);else seen=true;
     if(mv){pan.ry-=mv;double q=abs(mv)/(double)k;if(q>=6)pan.perPx=q;}      // a step cut short by the end of the tracks teaches nothing
-    else if(seen)pan.ry-=g*k*(pan.perPx>0?pan.perPx:40);else{pan.ry=0;pan.perPx=0;}}
+    else if(seen)pan.ry-=g*k*(pan.perPx>0?pan.perPx:40);else if(S->mode==2&&panRoom(g))pan.ry-=g*k*(pan.perPx>0?pan.perPx:17);   /* not drawn yet, but it will be */
+    else{pan.ry=0;pan.perPx=0;}}
   *r=0;return true;}
 
 #include "panels.inl"
 
 static bool nav(const MSG*m,tDisp f,LRESULT*r){                // true = handled here
-  if(ov.on||active||!S->mode||(!S->nav&&S->mode!=4))return false;
+  if(ov.on||active)return false;
+  /* switched off in the middle of a gesture: let go of it */
+  if(pan.on&&!on(NAV_PAN))panStop();if(io.mode&&!on(NAV_RULER))ioStop();if(!on(NAV_CLICK))ck.on=selTool=false;
+  /* smooth motion was just turned on: learn the layout again, this time for the pictures too */
+  static LONG was=0;if(S->mode!=was&&!pan.on&&!io.mode){if(S->mode==4&&tl)gStale=true;was=S->mode;}
+  if(!S->mode||(!S->nav&&S->mode!=4))return false;
   UINT id=m->message;bool wheel=id==WM_MOUSEWHEEL||id==WM_MOUSEHWHEEL;
   if(!wheel&&(id<WM_MOUSEFIRST||id>WM_MOUSELAST)&&id!=WM_KEYDOWN&&id!=WM_CAPTURECHANGED)return false;
   /* never step into a drag the user is making with another button */

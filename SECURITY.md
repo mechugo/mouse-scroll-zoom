@@ -1,6 +1,6 @@
 # Security
 
-This project loads a DLL into a running Adobe Premiere Pro process, only when you start `Smooth Timeline.exe` yourself. It has no network access, no telemetry and no automatic start, and it does not ask for administrator rights. The loader only opens a process named `Adobe Premiere Pro.exe`, version 27.
+This project loads a DLL into a running Adobe Premiere Pro process, only when you start `Mouse Scroll Zoom.exe` yourself. It has no network access, no telemetry and no automatic start, and it does not ask for administrator rights. The loader only opens a process named `Adobe Premiere Pro.exe`, version 27.
 
 There are no official binaries. If you find a ready-made download that claims to be this mod, it does not come from here.
 

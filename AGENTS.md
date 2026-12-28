@@ -16,8 +16,8 @@ You are helping a person install or change **Mouse Scroll Zoom**, an unofficial 
 1. If the C++ tools are missing, **ask** before installing them. They take several GB.
 2. Run `build.bat`. It writes only to `dist` and `obj` inside this folder. Exit code 2 means the C++ tools were not found.
 3. Ask the person to open Premiere Pro with a **copy** of a project.
-4. Let the person run `dist\Smooth Timeline.exe`. It shows a message with the result. Running it again turns the mod off.
-5. Explain `dist\Mouse Scroll Zoom.exe` (gestures on or off) and `dist\settings.ini`.
+4. Let the person run `dist\Mouse Scroll Zoom.exe`. It shows a message with the result. Running it again turns the mod off.
+5. Explain the gestures and `dist\settings.ini`. Mention that Smooth Timeline is a separate, optional mod that works together with this one.
 
 ## Do not
 

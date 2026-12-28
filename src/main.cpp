@@ -199,7 +199,7 @@ static LRESULT core(const MSG*m,tDisp f){
   if(sm)smBegin(tl);
   __try{r=f(m);}__finally{
     flush();
-    if((sm&&(learned||bar))||vs||vdr){O(hUpd,BOOL(WINAPI*)(HWND))(tl);flush();}   // the ruler is repainted late by the host; bring it in step
+    if((sm&&(learned||bar))||vs||vdr||(S->mode==2&&learned&&tl&&IsWindow(tl)&&(!gTop||!gRight))){O(hUpd,BOOL(WINAPI*)(HWND))(tl);flush();}   // the ruler is repainted late by the host; bring it in step
     active=false;S->wheel++;S->wheelTicks+=now()-a;if(AbnormalTermination())smStepDone();}
   POINT cp={(short)LOWORD(m->lParam),(short)HIWORD(m->lParam)};if(sm)ScreenToClient(tl,&cp);int cxs=cp.x;
   int cd[6],nc=suggest(cd);S->hz=smHz;smTestHz=S->testHz;

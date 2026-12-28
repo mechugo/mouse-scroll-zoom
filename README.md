@@ -1,26 +1,24 @@
-![Mouse Scroll Zoom: wheel zoom, hand panning and a smooth timeline](assets/banner.png)
+![Mouse Scroll Zoom: zoom, move and mark In and Out in 3 steps instead of 6](assets/banner.png)
 
 <p align="center">
-  <img src="assets/before.gif" width="49%" alt="Before: the timeline jumps at every wheel click. 49 FPS scrolling, 33 FPS zooming">
-  <img src="assets/after.gif" width="49%" alt="After: the timeline glides. 223 FPS scrolling, 192 FPS zooming">
+  <img src="assets/before.gif" width="49%" alt="Before: six steps to zoom, move and mark In and Out">
+  <img src="assets/after.gif" width="49%" alt="After: the same in three steps">
 </p>
 
-*Same wheel clicks on both sides. These are animated illustrations, not screen recordings. FPS is how often the timeline changed on screen, measured on one PC with a 240 Hz monitor; yours will differ. [Watch the full video](assets/before-after.mp4).*
+*The same result on both sides. These are animated illustrations, not screen recordings, shown together with Smooth Timeline. [Watch the full video](assets/video.mp4).*
 
 # Mouse Scroll Zoom
 
-**An unofficial, open-source mod for Adobe Premiere Pro 2027 on Windows.** Zoom the timeline with the mouse wheel, drag it with the middle button, mark In and Out on the ruler, and see it all move at your monitor's refresh rate.
+**An unofficial, open-source mod that adds mouse gestures to the timeline of Adobe Premiere Pro 2027 on Windows.** Zoom with the wheel, drag the timeline with the middle button, click anywhere to move the playhead, and mark In and Out on the ruler.
 
 > [!WARNING]
 > **Experimental. Work on a copy of your project.**
-> This mod loads a DLL into Premiere Pro while it runs. It has been tested on one PC only. Cutting, undo, playback and long sessions have not been tested systematically.
+> This mod loads a DLL into Premiere Pro while it runs. It has been tested on one PC only. Cutting, undo and long sessions have not been tested systematically.
 > It is not made, supported or endorsed by Adobe, and changing how Premiere Pro behaves may go against [Adobe's terms](https://www.adobe.com/legal/terms.html). Using it is your own decision and risk.
 
-## What it does
+## Gestures
 
-**Smooth motion.** Scrolling, zooming, panning, dragging the playhead and dragging the scrollbars glide at the refresh rate of the monitor Premiere Pro is on (60, 144, 240 Hz...). Premiere still redraws at its own pace; the mod slides the pictures it has already drawn.
-
-**New mouse gestures.** All of them can be turned off, together or one by one.
+Each one can be turned off in `settings.ini`.
 
 ![Where each gesture works on the timeline](assets/gestures.png)
 
@@ -42,6 +40,8 @@
 | Monitors | Shift + wheel on the picture | Frame by frame |
 | Effect Controls keyframes | Shift + wheel | Frame by frame |
 
+On its own, this mod moves the timeline in Premiere's normal steps. For smooth motion, add [Smooth Timeline](https://github.com/mechugo/smooth-timeline).
+
 ## Requirements
 
 - Windows 10 or 11, 64-bit
@@ -59,11 +59,10 @@ cd mouse-scroll-zoom
 build.bat
 ```
 
-The programs are now in the `dist` folder. Keep the files together.
+The program is now in the `dist` folder. Keep the files together.
 
 1. Open Premiere Pro and a **copy** of a project.
-2. Run `dist\Smooth Timeline.exe`. Run it again to turn the mod off.
-3. Run `dist\Mouse Scroll Zoom.exe` to switch between the new gestures and the standard ones.
+2. Run `dist\Mouse Scroll Zoom.exe`. Run it again to turn the mod off.
 
 The mod stays on until you close Premiere Pro. Repeat step 2 the next time you open it.
 
@@ -81,9 +80,15 @@ security setting. Then build it with build.bat and show me how to turn it on and
 
 [AGENTS.md](AGENTS.md) holds the steps and limits for the assistant.
 
+## Using both mods
+
+**Mouse Scroll Zoom** and **[Smooth Timeline](https://github.com/mechugo/smooth-timeline)** are separate. Install only the one you want, or both.
+
+With both, start each program once, in any order. The second one finds the first already running in Premiere Pro and only adds its own part. Turning one off leaves the other on. If you update one, update the other too.
+
 ## Settings
 
-Edit `dist\settings.ini`: `1` is on, `0` is off. Then turn Smooth Timeline off and on.
+Edit `dist\settings.ini`: `1` is on, `0` is off. Then turn the mod off and on.
 
 ## Uninstall
 
@@ -91,7 +96,7 @@ Close Premiere Pro and delete the folder. The mod installs nothing, changes no P
 
 ## How it works
 
-`Smooth Timeline.exe` finds the running Premiere Pro and loads `mouse_scroll_zoom.dll` into it with `CreateRemoteThread` and `LoadLibraryW`. The DLL redirects a few Windows functions (such as `DispatchMessage` and `InvalidateRect`) **in memory**, in Premiere's import table, to translate the gestures and to know when the timeline was drawn. A DirectComposition layer over the timeline shows the smooth motion.
+`Mouse Scroll Zoom.exe` finds the running Premiere Pro and loads `mouse_scroll_zoom.dll` into it with `CreateRemoteThread` and `LoadLibraryW`. The DLL redirects a few Windows functions (such as `DispatchMessage` and `InvalidateRect`) **in memory**, in Premiere's import table, to translate the gestures into ones Premiere already understands.
 
 - No Adobe file is changed, and none is included here. The loader only reads the version number of Premiere Pro.
 - No network access, no telemetry, no administrator rights.
@@ -101,12 +106,14 @@ Close Premiere Pro and delete the folder. The mod installs nothing, changes no P
 
 ## Known limits
 
-- Tested with 100% display scaling and the dark theme. With other settings, vertical scrolling and the scrollbars may move in Premiere's normal steps.
+- Tested with 100% display scaling and the dark theme.
 - The playhead still snaps to edits when Snap is on.
 - After you let go of the middle button, the timeline settles on Premiere's next scroll step.
-- The program monitor keeps Premiere's own speed.
+
 
 ## Source
+
+Both mods share one engine, so the `src` folder is the same in both repositories. Each `build.bat` builds only its own program.
 
 | File | Contents |
 |---|---|
@@ -114,7 +121,7 @@ Close Premiere Pro and delete the folder. The mod installs nothing, changes no P
 | `src/smooth.cpp`, `vert.inl`, `head.inl` | Smooth motion: sideways, up and down, playhead |
 | `src/nav.inl`, `panels.inl` | Gestures, and finding the parts of the timeline |
 | `src/cursor.inl` | The In/Out pointer |
-| `src/switch.cpp` | The two small programs |
+| `src/switch.cpp` | The program that turns a mod on and off |
 
 ## License and trademarks
 
