@@ -6,6 +6,9 @@
 
 By default, Premiere Pro needs Alt held down to zoom with the wheel. This mod does it with the mouse alone. It also adds a few more gestures: drag the timeline with the middle button, click anywhere to move the playhead, and mark In and Out on the ruler.
 
+> [!TIP]
+> **From the same creator: [Smooth Timeline](https://github.com/mechugo/smooth-timeline).** It makes the timeline move smoothly when you scroll and zoom. The two mods work together.
+
 ## Before and after
 
 ### Scroll to zoom, right where you point
