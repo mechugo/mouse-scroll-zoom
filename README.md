@@ -2,12 +2,14 @@
 
 # Mouse Scroll Zoom
 
+> [!IMPORTANT]
+> **This mod is now part of [Timeline Tweaks](https://github.com/mechugo/timeline-tweaks).** One program with everything from here, the smooth timeline, and support for Premiere Pro 2026 and 2027. **[Download Timeline Tweaks](https://github.com/mechugo/timeline-tweaks/releases/latest)**
+>
+> Version 1.0.0 stays here for reference and will not get updates. To move over, close Premiere Pro, delete the old folder and use the new program.
+
 **Scroll the wheel and the timeline zooms, right where you point.** An unofficial, open-source mod for Adobe Premiere Pro 2027 on Windows.
 
 By default, Premiere Pro needs Alt held down to zoom with the wheel. This mod does it with the mouse alone. It also adds a few more gestures: drag the timeline with the middle button, click anywhere to move the playhead, and mark In and Out on the ruler.
-
-> [!TIP]
-> **From the same creator: [Smooth Timeline](https://github.com/mechugo/smooth-timeline).** It makes the timeline move smoothly when you scroll and zoom. The two mods work together.
 
 ## Before and after
 
